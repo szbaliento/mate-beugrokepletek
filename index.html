@@ -76,6 +76,7 @@
   body {
     --font-doc: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Liberation Sans', Arial, sans-serif;
     margin: 0;
+    min-height: 100dvh;
     font-family: var(--font-doc);
     font-size: 14px;
     line-height: 1.5;
@@ -85,7 +86,11 @@
   h1, h2, h3, h4, button, input, select, textarea, code, kbd, samp, pre, svg, svg text, svg tspan {
     font-family: var(--font-doc) !important;
   }
-  .app-shell { max-width: 1020px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+  .app-shell { width: 100%; max-width: none; min-height: 100dvh; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .app-main { flex: 1 1 auto; display: flex; flex-direction: column; width: 100%; padding: 8px max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left)); }
+  #view-practice, #view-exam { flex: 1 1 auto; flex-direction: column; width: 100%; }
+  #view-library { width: 100%; max-width: 1600px; margin: 0 auto; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  #view-stats { width: 100%; max-width: 1120px; margin: 0 auto; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
   .flex { display: flex; }
   .inline-flex { display: inline-flex; }
   .flex-col { flex-direction: column; }
@@ -127,7 +132,7 @@
   .opacity-75 { opacity: 0.75; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .lib-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
   .cat-dot { width: 6px; height: 6px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
 
   /* Apple-Inspired Minimalist Hierarchy */
@@ -218,24 +223,28 @@
     font-size: 13px;
   }
 
-  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0 10px; margin-bottom: 6px; border-bottom: 1px solid var(--c-border); flex-wrap: wrap; }
+  .top-bar { width: 100%; position: sticky; top: 0; z-index: 20; background: var(--c-bg); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: max(8px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 8px max(24px, env(safe-area-inset-left)); margin-bottom: 0; border-bottom: 1px solid var(--c-border); }
   .top-bar-brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
   .brand-title { font-family: var(--font-doc); font-size: 15px; font-weight: 600; letter-spacing: -0.015em; }
   .brand-sub { font-family: var(--font-doc); font-size: 12px; color: var(--c-muted); font-weight: 400; }
-  .top-bar-right { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
-  .toolbar-bar { padding: 2px 0 8px; border-bottom: 1px solid var(--c-border); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .top-bar .tab-strip { justify-self: center; }
+  .top-bar-right { display: flex; align-items: center; gap: 6px; justify-self: end; margin-left: 0; flex-shrink: 0; }
+  .toolbar-bar { width: 100%; padding: 2px 0 8px; border-bottom: 1px solid var(--c-border); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .toolbar-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  @media (max-width: 780px) {
-    .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 920px) {
+    .brand-sub { display: none; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; }
+    .top-bar .tab-strip { justify-self: auto; }
+    .top-bar-right { margin-left: auto; }
   }
   @media (max-width: 639px) {
-    .app-shell { padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+    .app-main { padding: 6px max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); }
     .grid-2 { grid-template-columns: 1fr; }
     .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lib-grid { grid-template-columns: 1fr; }
     .hidden-sm { display: none; }
-    .top-bar { gap: 6px; }
-    .top-bar .tab-strip { order: 3; width: 100%; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left)); }
+    .top-bar .tab-strip { order: 3; width: 100%; justify-self: auto; }
     .toolbar-filters { display: none; width: 100%; padding-top: 6px; border-top: 1px solid var(--c-border); }
     .toolbar-filters.toolbar-filters-open { display: flex; }
   }
@@ -249,25 +258,27 @@
   .pill-btn.pill-on { background: var(--c-accent-soft); color: var(--c-accent-text); }
   .card-panel { background: var(--c-surface); border: 1px solid transparent; border-radius: 16px; padding: 14px 16px; min-width: 0; transition: background 0.14s, border-color 0.14s; }
 
-  /* Symmetric Front/Back Card Shell & Consistent Bottom Action Bar */
-  .flashcard-box { display: flex; flex-direction: column; padding: 4px 0 4px; min-width: 0; border: none; background: transparent; box-shadow: none; }
-  .flashcard-body { display: flex; flex-direction: column; min-height: 492px; }
-  .flashcard-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--c-border); }
+  /* Symmetric Front/Back Card Shell & Sticky Zero-Shift Footer */
+  .flip-stage { flex: 1 1 auto; display: flex; flex-direction: column; width: 100%; max-width: 1200px; margin: 0 auto; position: relative; perspective: 2600px; }
+  .flip-stage.flip-animating { overflow-x: clip; }
+  .flashcard-box { flex: 1 1 auto; display: flex; flex-direction: column; padding: 4px 0 0; min-width: 0; border: none; background: transparent; box-shadow: none; }
+  .flashcard-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 556px; }
+  .flashcard-foot { position: sticky; bottom: 0; z-index: 4; background: var(--c-bg); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--c-border); }
   .foot-nav-prev { justify-self: start; white-space: nowrap; }
   .foot-nav-next { justify-self: end; white-space: nowrap; }
   .btn-flip { justify-self: center; min-width: 236px; text-align: center; white-space: nowrap; }
 
-  .flip-stage { position: relative; perspective: 2600px; }
-  .flip-stage.flip-animating { overflow-x: clip; }
   .flip-ghost {
     position: absolute;
     inset: 0 0 auto 0;
+    display: flex;
+    flex-direction: column;
     z-index: 2;
     pointer-events: none;
     background: var(--c-bg);
     backface-visibility: hidden;
     transform-origin: center center;
-    padding: 4px 0 4px;
+    padding: 4px 0 0;
   }
   .flip-out-fwd { animation: cardFlipOutFwd 0.14s ease-in forwards; }
   .flip-in-fwd { backface-visibility: hidden; transform-origin: center center; animation: cardFlipInFwd 0.21s cubic-bezier(0.22, 1, 0.36, 1) 0.11s both; }
@@ -292,7 +303,7 @@
   @media (prefers-reduced-motion: reduce) {
     .flip-out-fwd, .flip-in-fwd, .flip-out-rev, .flip-in-rev { animation: none !important; }
   }
-  .exam-stage { padding: 4px 0; min-width: 0; }
+  .exam-stage { flex: 1 1 auto; display: flex; flex-direction: column; width: 100%; max-width: 1200px; margin: 0 auto; padding: 4px 0 max(12px, env(safe-area-inset-bottom)); min-width: 0; }
   .exam-item { padding: 18px 0; border-bottom: 1px solid var(--c-border); }
   .exam-item:last-of-type { border-bottom: none; }
   .stat-col { padding: 10px 6px; background: var(--c-surface); border-radius: 12px; }
@@ -326,7 +337,11 @@
   .sel-input:focus, .text-input:focus { border-color: var(--c-primary); background: var(--c-card); }
   .sel-input option { background: var(--c-card); color: var(--c-fg); }
   .sel-compact { padding: 5px 9px; font-size: 12.5px; max-width: 175px; }
-  .sketch-canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; width: 100%; height: 268px; display: block; border: 1px solid var(--c-border); border-radius: 14px; background: var(--c-surface); touch-action: none; cursor: crosshair; }
+  .pad-wrap { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 260px; padding-top: 6px; }
+  .sketch-canvas-box { position: relative; flex: 1 1 auto; min-height: 240px; width: 100%; border: 1px solid var(--c-border); border-radius: 14px; background: var(--c-surface); overflow: hidden; }
+  .sketch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: none; border-radius: 0; background: transparent; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  .pad-mode-toast { position: absolute; top: 10px; right: 10px; pointer-events: none; opacity: 0; transition: opacity 0.16s ease; background: var(--c-card); color: var(--c-fg); border: 1px solid var(--c-border-strong); border-radius: 980px; padding: 3px 10px; font-size: 12px; font-weight: 500; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+  .pad-mode-toast.pad-toast-show { opacity: 0.96; }
   .formula-stage { display: flex; align-items: center; justify-content: center; min-height: 190px; padding: 8px; }
   .formula-stage-sm { display: flex; align-items: center; justify-content: center; min-height: 148px; padding: 4px; }
   .chem-svg { width: 100%; height: auto; display: block; }
@@ -360,11 +375,12 @@
   @media (max-width: 639px) {
     .tab-strip { gap: 2px; }
     .tab-btn { padding: 4px 8px; font-size: 12px; }
-    .flashcard-body { min-height: 420px; }
+    .flashcard-body { min-height: 360px; }
     .flashcard-foot { gap: 4px; }
     .foot-nav-prev, .foot-nav-next { padding: 6px 8px; font-size: 12.5px; }
     .btn-flip { min-width: 0; padding: 8px 14px; font-size: 13px; }
-    .sketch-canvas { height: 210px; }
+    .pad-wrap { min-height: 210px; }
+    .sketch-canvas-box { min-height: 190px; }
     .formula-stage { min-height: 150px; }
     .formula-stage-sm { min-height: 120px; }
   }
@@ -791,7 +807,7 @@
       </div>
     </header>
 
-    <main>
+    <main class="app-main">
       <section id="view-practice"></section>
       <section id="view-exam" style="display:none;"></section>
       <section id="view-library" style="display:none;"></section>
@@ -1644,6 +1660,9 @@ function renderTextbookChips(mol) {
 }
 
 // Vector-backed canvas manager
+let penSessionActive = false;
+let globalLastPenTs = 0;
+
 class SketchPad {
   constructor(canvas, opts = {}) {
     this.canvas = canvas;
@@ -1653,13 +1672,23 @@ class SketchPad {
     this.erase = false;
     this.showGrid = true;
     this.onChange = opts.onChange || (() => {});
-    this.onPencilAutoLock = opts.onPencilAutoLock || (() => {});
+    this.onModeChange = opts.onModeChange || (() => {});
     this.activePointerId = null;
     this.activePointerType = null;
-    this.lastPenTs = 0;
     this.lastTouchStroke = null;
+    this._penTapDownTs = 0;
+    this._penTapStart = null;
+    this._penTapMaxDist = 0;
+    this._lastPenTap = null;
     this._bind();
     this.resize();
+    if (typeof ResizeObserver !== 'undefined') {
+      this._ro = new ResizeObserver(() => {
+        if (!this.canvas.isConnected) { this._ro.disconnect(); return; }
+        this.resize();
+      });
+      this._ro.observe(this.canvas);
+    }
   }
   setErase(flag) { this.erase = flag; }
   toggleGrid() { this.showGrid = !this.showGrid; this.redraw(); return this.showGrid; }
@@ -1672,8 +1701,11 @@ class SketchPad {
     const h = this.canvas.clientHeight || this.canvas.getBoundingClientRect().height;
     if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.round(w * dpr);
-    this.canvas.height = Math.round(h * dpr);
+    const tw = Math.round(w * dpr);
+    const th = Math.round(h * dpr);
+    if (this.canvas.width === tw && this.canvas.height === th) return;
+    this.canvas.width = tw;
+    this.canvas.height = th;
     this.redraw();
   }
   _isLight() {
@@ -1764,27 +1796,39 @@ class SketchPad {
   _shouldRejectPointer(e) {
     if (e.pointerType === 'pen') return false;
     if (e.pointerType === 'mouse') return e.button !== 0;
-    if (state.pencilOnly === true) return true;
+    if (penSessionActive) return true;
     if (this.activePointerId !== null) return true;
-    if (Date.now() - this.lastPenTs < 2000) return true;
+    if (Date.now() - globalLastPenTs < 2000) return true;
     return this._isOversizedPalm(e);
   }
   _bind() {
     const c = this.canvas;
+    c.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'pen') {
+        penSessionActive = true;
+        globalLastPenTs = Date.now();
+      }
+    });
     c.addEventListener('pointerdown', (e) => {
       e.preventDefault();
+      let strokeErase = this.erase;
       if (e.pointerType === 'pen') {
-        this.lastPenTs = Date.now();
+        penSessionActive = true;
+        globalLastPenTs = Date.now();
         // Retroactively drop a palm/finger stroke that started just before the pencil touched down.
         const lt = this.lastTouchStroke;
-        if (lt && this.strokes.includes(lt.stroke) && (Date.now() - lt.startTs < 450 || this.activePointerType === 'touch')) {
+        if (lt && this.strokes.includes(lt.stroke) && (Date.now() - lt.startTs < 600 || this.activePointerType === 'touch')) {
           this.strokes.splice(this.strokes.indexOf(lt.stroke), 1);
         }
         this.lastTouchStroke = null;
         if (this.activePointerId !== null && this.activePointerType === 'touch') {
           this.activePointerId = null; this.activePointerType = null; this.current = null;
         }
-        if (state.pencilOnly === 'auto') { state.pencilOnly = true; saveState(); this.onPencilAutoLock(); }
+        const isHwEraser = (e.button === 5) || ((e.buttons & 32) !== 0);
+        if (isHwEraser) strokeErase = true;
+        this._penTapDownTs = Date.now();
+        this._penTapStart = { x: e.clientX, y: e.clientY };
+        this._penTapMaxDist = 0;
       } else if (this._shouldRejectPointer(e)) {
         return;
       }
@@ -1792,30 +1836,68 @@ class SketchPad {
       this.activePointerId = e.pointerId;
       this.activePointerType = e.pointerType;
       try { c.setPointerCapture(e.pointerId); } catch {}
-      this.current = { erase: this.erase, pen: e.pointerType === 'pen', pts: [this._pt(e)] };
+      this.current = { erase: strokeErase, pen: e.pointerType === 'pen', pts: [this._pt(e)] };
       this.strokes.push(this.current);
       if (e.pointerType === 'touch') this.lastTouchStroke = { stroke: this.current, startTs: Date.now() };
       this.redraw();
       this.onChange();
     });
     c.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'pen' && !this.current) {
+        penSessionActive = true;
+        globalLastPenTs = Date.now();
+        return;
+      }
       if (!this.current || e.pointerId !== this.activePointerId) return;
       e.preventDefault();
-      if (e.pointerType === 'pen') this.lastPenTs = Date.now();
+      if (e.pointerType === 'pen') globalLastPenTs = Date.now();
       const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
-      for (const ev of evs) this.current.pts.push(this._pt(ev));
+      for (const ev of evs) {
+        if (e.pointerType === 'pen' && this._penTapStart) {
+          const d = Math.hypot(ev.clientX - this._penTapStart.x, ev.clientY - this._penTapStart.y);
+          if (d > this._penTapMaxDist) this._penTapMaxDist = d;
+        }
+        this.current.pts.push(this._pt(ev));
+      }
       this.redraw();
     });
     const finish = (e) => {
       if (e.pointerId !== this.activePointerId) return;
-      if (e.type === 'pointercancel' && this.activePointerType === 'touch' && this.current) {
-        const i = this.strokes.indexOf(this.current);
+      const finishedStroke = this.current;
+      const finishedType = this.activePointerType;
+      if (e.type === 'pointercancel' && finishedType === 'touch' && finishedStroke) {
+        const i = this.strokes.indexOf(finishedStroke);
         if (i >= 0) this.strokes.splice(i, 1);
         this.lastTouchStroke = null;
         this.redraw();
       }
-      if (e.pointerType === 'pen') this.lastPenTs = Date.now();
-      this.current = null; this.activePointerId = null; this.activePointerType = null;
+      if (e.type === 'pointerup' && finishedType === 'pen' && this._penTapStart) {
+        const now = Date.now();
+        globalLastPenTs = now;
+        const dur = now - this._penTapDownTs;
+        const distEnd = Math.hypot(e.clientX - this._penTapStart.x, e.clientY - this._penTapStart.y);
+        const isTap = dur <= 180 && Math.max(this._penTapMaxDist, distEnd) <= 10;
+        if (isTap) {
+          if (this._lastPenTap && (now - this._lastPenTap.ts) <= 340 && Math.hypot(e.clientX - this._lastPenTap.x, e.clientY - this._lastPenTap.y) <= 18) {
+            const idx1 = this.strokes.indexOf(finishedStroke);
+            if (idx1 >= 0) this.strokes.splice(idx1, 1);
+            const idx2 = this.strokes.indexOf(this._lastPenTap.stroke);
+            if (idx2 >= 0) this.strokes.splice(idx2, 1);
+            this._lastPenTap = null;
+            this.erase = !this.erase;
+            this.redraw();
+            this.onModeChange(this.erase, 'doubletap');
+          } else {
+            this._lastPenTap = { ts: now, x: e.clientX, y: e.clientY, stroke: finishedStroke };
+          }
+        } else {
+          this._lastPenTap = null;
+        }
+      }
+      this.current = null;
+      this.activePointerId = null;
+      this.activePointerType = null;
+      this._penTapStart = null;
       this.onChange();
     };
     c.addEventListener('pointerup', finish);
@@ -1827,17 +1909,18 @@ class SketchPad {
   }
 }
 
-function syncPencilButtons() {
-  document.querySelectorAll('[data-pencil-btn]').forEach(b => {
-    b.classList.toggle('seg-on', state.pencilOnly === true);
-    b.setAttribute('aria-pressed', state.pencilOnly === true ? 'true' : 'false');
-  });
+function showPadToast(canvas, erase) {
+  const box = canvas?.closest('.sketch-canvas-box');
+  const toast = box?.querySelector('.pad-mode-toast');
+  if (!toast) return;
+  toast.textContent = erase ? 'Radír' : 'Toll';
+  toast.classList.add('pad-toast-show');
+  if (toast._hideTimer) clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => {
+    toast.classList.remove('pad-toast-show');
+    toast._hideTimer = null;
+  }, 900);
 }
-window.togglePencilOnly = function () {
-  state.pencilOnly = state.pencilOnly === true ? false : true;
-  saveState();
-  syncPencilButtons();
-};
 
 let practicePad = null;
 let examState = {
@@ -1859,7 +1942,7 @@ let libFormulaMode = 'structural'; // 'structural' | 'lewis'
 let frontFormulaMode = 'structural'; // 'structural' | 'lewis'
 
 function loadState() {
-  const def = { mastery: {}, exams: [], themeMode: 'system', formulaView: 'structural', pencilOnly: 'auto' };
+  const def = { mastery: {}, exams: [], themeMode: 'system', formulaView: 'structural' };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return def;
@@ -1870,8 +1953,7 @@ function loadState() {
       mastery: parsed.mastery || {},
       exams: Array.isArray(parsed.exams) ? parsed.exams : [],
       themeMode: tm,
-      formulaView: fv,
-      pencilOnly: (parsed.pencilOnly === true || parsed.pencilOnly === false) ? parsed.pencilOnly : 'auto'
+      formulaView: fv
     };
   } catch { return def; }
 }
@@ -2251,11 +2333,10 @@ function renderPractice() {
           </div>
           ${showHint ? `<div class="mt-2 text-xs info-box inline-block">Összegképlet: <strong>${escapeHtml(mol.molecular_formula)}</strong> · ${escapeHtml(mol.functional_groups[0])}</div>` : ''}
         </div>
-        <div class="mt-auto pt-2">
+        <div class="pad-wrap">
           <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-            <span class="apple-kicker">Rajzpad (Apple Pencil / egér / érintés)</span>
+            <span class="apple-kicker">Rajzpad</span>
             <div class="flex items-center gap-1 flex-wrap">
-              <button id="pad-pencil-only" data-pencil-btn="1" aria-pressed="${state.pencilOnly===true}" onclick="togglePencilOnly()" class="btn-ghost btn-xs ${state.pencilOnly===true?'seg-on':''}" title="Tenyérkizárás: csak Apple Pencil / ceruza rajzol, az érintést figyelmen kívül hagyja">Csak Pencil</button>
               <button id="pad-pen" onclick="setPadMode(false)" class="btn-ghost btn-xs seg-on">Toll</button>
               <button id="pad-eraser" onclick="setPadMode(true)" class="btn-ghost btn-xs">Radír</button>
               <button onclick="padUndo()" class="btn-ghost btn-xs">Vissza</button>
@@ -2263,7 +2344,10 @@ function renderPractice() {
               <button onclick="padClear()" class="btn-ghost btn-xs">Törlés</button>
             </div>
           </div>
-          <canvas id="practice-canvas" class="sketch-canvas"></canvas>
+          <div class="sketch-canvas-box">
+            <canvas id="practice-canvas" class="sketch-canvas"></canvas>
+            <div class="pad-mode-toast" aria-live="polite"></div>
+          </div>
         </div>
       `
       : `
@@ -2358,7 +2442,7 @@ function renderPractice() {
   if (!isFlipped && direction === 'name_to_formula') {
     const cvs = document.getElementById('practice-canvas');
     if (cvs) {
-      practicePad = new SketchPad(cvs, { onPencilAutoLock: syncPencilButtons });
+      practicePad = new SketchPad(cvs, { onModeChange: (erase) => setPadMode(erase, true) });
     }
   } else {
     practicePad = null;
@@ -2371,11 +2455,12 @@ window.toggleMobileFilters = () => { filters.showMobile = !filters.showMobile; r
 window.setFilter = (k, v) => { customDeckIds = null; filters[k] = v; buildDeck(false); window._lastPracticeSketch = null; renderPractice(); };
 window.resetFilters = () => { customDeckIds = null; filters = { cat: 'all', section: 'all', mastery: 'all', showMobile: filters.showMobile }; buildDeck(false); window._lastPracticeSketch = null; renderPractice(); };
 window.toggleHint = () => { showHint = !showHint; renderPractice(); };
-window.setPadMode = (erase) => {
+window.setPadMode = (erase, fromGesture = false) => {
   if (!practicePad) return;
   practicePad.setErase(erase);
   document.getElementById('pad-pen')?.classList.toggle('seg-on', !erase);
   document.getElementById('pad-eraser')?.classList.toggle('seg-on', erase);
+  if (fromGesture) showPadToast(practicePad.canvas, erase);
 };
 window.padUndo = () => practicePad && practicePad.undo();
 window.padClear = () => practicePad && practicePad.clear();
@@ -2390,12 +2475,14 @@ window.flipCard = () => {
   const oldCard = document.querySelector('#view-practice .flashcard-box');
   let ghost = null;
   if (!reduceMotion && oldCard) {
+    const oldH = oldCard.offsetHeight;
     const oldCanvas = oldCard.querySelector('#practice-canvas');
     ghost = oldCard.cloneNode(true);
     ghost.removeAttribute('id');
     ghost.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     ghost.classList.remove('flashcard-box');
     ghost.classList.add('flip-ghost');
+    ghost.style.height = oldH + 'px';
     ghost.setAttribute('aria-hidden', 'true');
     if (oldCanvas) {
       try {
@@ -2521,7 +2608,7 @@ function renderExam() {
       : '';
 
     root.innerHTML = `
-      <div class="max-w-2xl mx-auto pt-2">
+      <div style="max-width:780px;width:100%;margin:0 auto;padding:8px 0 24px;">
         <div class="apple-kicker mb-1">ELTUD164L Vizsgaszimuláció</div>
         <h2 class="section-h2" style="margin-top:4px;">3 beugrós éles próba</h2>
         <p class="tip-prose mb-4 muted">A tantárgyi követelmény szerint minden elővizsgán és a szóbeli vizsgán <strong style="color:var(--c-fg);">3 véletlenszerű képletet</strong> kell hibátlanul felírni a 40 tételes listából. Sikerhez mind a 3-nak hibátlannak kell lennie.</p>
@@ -2581,15 +2668,22 @@ function renderExam() {
           <div class="apple-kicker mb-1">Beugró ${slot+1} / 3 · #${String(mol.exam_item_index).padStart(2,'0')} · ${escapeHtml(mol.category)}</div>
           <h2 class="mol-display-title mt-1">${renderNomTerm(mol.name, mol.name_nomenclature?.system, mol.name_nomenclature?.front_note)}</h2>
         </div>
-        <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-          <span class="apple-kicker">Rajzold fel a szerkezeti képletet (vagy írd le papírra):</span>
-          <div class="flex items-center gap-1">
-            <button data-pencil-btn="1" aria-pressed="${state.pencilOnly===true}" onclick="togglePencilOnly()" class="btn-ghost btn-xs ${state.pencilOnly===true?'seg-on':''}" title="Tenyérkizárás: csak Apple Pencil / ceruza rajzol, az érintést figyelmen kívül hagyja">Csak Pencil</button>
-            <button onclick="examPadUndo()" class="btn-ghost btn-xs">Vissza</button>
-            <button onclick="examPadClear()" class="btn-ghost btn-xs">Törlés</button>
+        <div class="pad-wrap">
+          <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+            <span class="apple-kicker">Rajzpad</span>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button id="exam-pad-pen" onclick="setExamPadMode(false)" class="btn-ghost btn-xs seg-on">Toll</button>
+              <button id="exam-pad-eraser" onclick="setExamPadMode(true)" class="btn-ghost btn-xs">Radír</button>
+              <button onclick="examPadUndo()" class="btn-ghost btn-xs">Vissza</button>
+              <button onclick="examPadGrid()" class="btn-ghost btn-xs">Rács</button>
+              <button onclick="examPadClear()" class="btn-ghost btn-xs">Törlés</button>
+            </div>
+          </div>
+          <div class="sketch-canvas-box">
+            <canvas id="exam-canvas-${slot}" class="sketch-canvas"></canvas>
+            <div class="pad-mode-toast" aria-live="polite"></div>
           </div>
         </div>
-        <canvas id="exam-canvas-${slot}" class="sketch-canvas"></canvas>
         <div class="mt-4 flex items-center justify-between gap-2 pt-3 border-t flex-wrap">
           <div class="flex gap-2">
             ${slot > 0 ? `<button onclick="switchExamSlot(${slot-1})" class="btn-ghost">← Előző</button>` : ''}
@@ -2602,7 +2696,7 @@ function renderExam() {
     const cvs = document.getElementById(`exam-canvas-${slot}`);
     if (cvs) {
       const pad = new SketchPad(cvs, {
-        onPencilAutoLock: syncPencilButtons,
+        onModeChange: (erase) => setExamPadMode(erase, true),
         onChange: () => { examState.strokesBySlot[slot] = pad.strokes; }
       });
       pad.loadStrokes(examState.strokesBySlot[slot]);
@@ -2674,7 +2768,7 @@ function renderExam() {
   }).join('');
 
   root.innerHTML = `
-    <div class="max-w-3xl mx-auto">
+    <div style="max-width:1040px;width:100%;margin:0 auto;padding-bottom:24px;">
       ${verdictHtml}
       <div class="flex items-center justify-between gap-2 flex-wrap pb-3 mb-2 border-b">
         <span class="apple-kicker">Ellenőrző képlet nézet</span>
@@ -2728,7 +2822,16 @@ window.switchExamSlot = (nextSlot) => {
   examState.activeSlot = nextSlot;
   renderExam();
 };
+window.setExamPadMode = (erase, fromGesture = false) => {
+  const p = examPads[examState.activeSlot];
+  if (!p) return;
+  p.setErase(erase);
+  document.getElementById('exam-pad-pen')?.classList.toggle('seg-on', !erase);
+  document.getElementById('exam-pad-eraser')?.classList.toggle('seg-on', erase);
+  if (fromGesture) showPadToast(p.canvas, erase);
+};
 window.examPadUndo = () => { const p = examPads[examState.activeSlot]; if (p) { p.undo(); examState.strokesBySlot[examState.activeSlot] = p.strokes; } };
+window.examPadGrid = () => { const p = examPads[examState.activeSlot]; if (p) p.toggleGrid(); };
 window.examPadClear = () => { const p = examPads[examState.activeSlot]; if (p) { p.clear(); examState.strokesBySlot[examState.activeSlot] = []; } };
 window.cancelExam = () => { stopExamTimer(); examState.phase = 'setup'; renderExam(); };
 window.submitExam = () => {
@@ -3558,7 +3661,7 @@ function renderAll() {
   renderHeaderStats();
   ['practice', 'exam', 'library', 'stats'].forEach(t => {
     const el = document.getElementById(`view-${t}`);
-    if (el) el.style.display = (t === activeTab) ? 'block' : 'none';
+    if (el) el.style.display = (t === activeTab) ? ((t === 'practice' || t === 'exam') ? 'flex' : 'block') : 'none';
   });
   if (activeTab === 'practice') renderPractice();
   else if (activeTab === 'exam') renderExam();
@@ -3580,6 +3683,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') { stepCard(1); }
   else if (e.key === 'ArrowLeft') { stepCard(-1); }
   else if (e.key.toLowerCase() === 'c' && !isFlipped) { padClear(); }
+  else if (e.key.toLowerCase() === 'e' && !isFlipped && practicePad) { setPadMode(!practicePad.erase, true); }
   else if (isFlipped && e.key.toLowerCase() === 'l') { triggerMorphToggle(); }
   else if (isFlipped && e.key === '1') { rateCard('hard'); }
   else if (isFlipped && e.key === '2') { rateCard('review'); }
